@@ -1,0 +1,24 @@
+{
+  "colors": {
+    "primary": { "$value": "#0066CC", "$type": "color", "$description": "Якутск Синий — официальный акцент" },
+    "background": { "$value": "#F7F8FA", "$type": "color", "$description": "Светлый контрастный фон (WCAG AA)" },
+    "surface": { "$value": "#FFFFFF", "$type": "color", "$description": "Белые карточки сервисов" },
+    "text-main": { "$value": "#0F172A", "$type": "color", "$description": "Темный текст высокой четкости (> 7.0:1)" },
+    "text-muted": { "$value": "#475569", "$type": "color", "$description": "Второстепенный текст" },
+    "border": { "$value": "rgba(0, 102, 204, 0.15)", "$type": "color", "$description": "Аккуратная рамка" }
+  },
+  "spacing": {
+    "base": { "$value": "8px", "$type": "dimension" },
+    "md": { "$value": "16px", "$type": "dimension" },
+    "lg": { "$value": "24px", "$type": "dimension" }
+  },
+  "borderRadius": {
+    "card": { "$value": "12px", "$type": "dimension", "$description": "Строгие скругления муниципальных сервисов" },
+    "button": { "$value": "8px", "$type": "dimension" }
+  },
+  "typography": {
+    "fontFamily": { "$value": "Manrope, sans-serif", "$type": "fontFamily" },
+    "sizeH1": { "$value": "32px", "$type": "dimension" },
+    "sizeBody": { "$value": "16px", "$type": "dimension" }
+  }
+}

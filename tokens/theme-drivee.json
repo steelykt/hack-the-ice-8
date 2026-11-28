@@ -1,0 +1,24 @@
+{
+  "colors": {
+    "primary": { "$value": "#A4E82C", "$type": "color", "$description": "Drivee Лайм — яркий неоновый акцент" },
+    "background": { "$value": "#121417", "$type": "color", "$description": "Темный премиальный фон" },
+    "surface": { "$value": "#1C1F24", "$type": "color", "$description": "Карточки и панели в стиле Drivee" },
+    "text-main": { "$value": "#F3F4F6", "$type": "color", "$description": "Белый текст" },
+    "text-muted": { "$value": "#9CA3AF", "$type": "color", "$description": "Приглушенный серый текст" },
+    "border": { "$value": "rgba(164, 232, 44, 0.2)", "$type": "color", "$description": "Неоновая микро-обводка" }
+  },
+  "spacing": {
+    "base": { "$value": "8px", "$type": "dimension" },
+    "md": { "$value": "16px", "$type": "dimension" },
+    "lg": { "$value": "24px", "$type": "dimension" }
+  },
+  "borderRadius": {
+    "card": { "$value": "16px", "$type": "dimension", "$description": "Скругление карточек Drivee" },
+    "button": { "$value": "12px", "$type": "dimension" }
+  },
+  "typography": {
+    "fontFamily": { "$value": "Manrope, sans-serif", "$type": "fontFamily" },
+    "sizeH1": { "$value": "32px", "$type": "dimension" },
+    "sizeBody": { "$value": "16px", "$type": "dimension" }
+  }
+}

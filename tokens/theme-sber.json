@@ -1,0 +1,24 @@
+{
+  "colors": {
+    "primary": { "$value": "#21A038", "$type": "color", "$description": "Сбер Зеленый — акцентный бренд-цвет" },
+    "background": { "$value": "#F4F6F8", "$type": "color", "$description": "Светлый фон интерфейса" },
+    "surface": { "$value": "#FFFFFF", "$type": "color", "$description": "Цвет карточек и контейнеров" },
+    "text-main": { "$value": "#111827", "$type": "color", "$description": "Основной цвет текста" },
+    "text-muted": { "$value": "#4B5563", "$type": "color", "$description": "Второстепенный текст" },
+    "border": { "$value": "rgba(33, 160, 56, 0.15)", "$type": "color", "$description": "Толщина и рамки" }
+  },
+  "spacing": {
+    "base": { "$value": "8px", "$type": "dimension" },
+    "md": { "$value": "16px", "$type": "dimension" },
+    "lg": { "$value": "24px", "$type": "dimension" }
+  },
+  "borderRadius": {
+    "card": { "$value": "20px", "$type": "dimension", "$description": "Скругление Bento-карточек по гайду" },
+    "button": { "$value": "12px", "$type": "dimension" }
+  },
+  "typography": {
+    "fontFamily": { "$value": "Manrope, sans-serif", "$type": "fontFamily" },
+    "sizeH1": { "$value": "32px", "$type": "dimension" },
+    "sizeBody": { "$value": "16px", "$type": "dimension" }
+  }
+}

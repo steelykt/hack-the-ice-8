@@ -1,0 +1,49 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "motion": {
+    "duration": {
+      "instant": {
+        "$value": "100ms",
+        "$type": "duration",
+        "$description": "Мгновенные микро-реакции (смена состояния иконок, чекбоксы, тактильный клик)"
+      },
+      "fast": {
+        "$value": "150ms",
+        "$type": "duration",
+        "$description": "Быстрые переходы (hover-эффекты, тултипы, подсветка кнопок)"
+      },
+      "normal": {
+        "$value": "300ms",
+        "$type": "duration",
+        "$description": "Базовая длительность (выезд шторок, аккордеоны, открытие модальных окон, табы)"
+      },
+      "slow": {
+        "$value": "500ms",
+        "$type": "duration",
+        "$description": "Крупные переходы (смена экранов, лоадеры, сложные карточные анимации, раскрытие страниц)"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$value": "cubic-bezier(0.2, 0.0, 0.0, 1.0)",
+        "$type": "cubicBezier",
+        "$description": "Стандартная кривая для перемещения элементов в границах экрана"
+      },
+      "enter": {
+        "$value": "cubic-bezier(0.0, 0.0, 0.2, 1.0)",
+        "$type": "cubicBezier",
+        "$description": "Появление элементов на экране (Decelerate / Ease-out)"
+      },
+      "exit": {
+        "$value": "cubic-bezier(0.4, 0.0, 1.0, 1.0)",
+        "$type": "cubicBezier",
+        "$description": "Уход элементов с экрана (Accelerate / Ease-in)"
+      },
+      "spring-snappy": {
+        "$value": "cubic-bezier(0.34, 1.56, 0.64, 1.0)",
+        "$type": "cubicBezier",
+        "$description": "Пружинящий тактильный отскок для Tactile Clean UI (кнопки, поп-апы)"
+      }
+    }
+  }
+}
