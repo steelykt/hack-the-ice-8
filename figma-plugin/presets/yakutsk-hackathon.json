@@ -1,0 +1,257 @@
+{
+  "$schema": "./_preset.schema.json",
+  "meta": {
+    "project": "Якутск решает",
+    "team": "TwentyOne",
+    "track": "Трек 3: Окружная администрация г. Якутска",
+    "hackathon": "HACK-the-ICE 8.0",
+    "sourceSite": "yakutskcity.ru",
+    "sourceUrl": "https://yakutskcity.ru",
+    "version": "1.0.0",
+    "maxPages": 3,
+    "accessibilityLevel": "WCAG 2.2 AA"
+  },
+  "tokens": {
+    "colors": {
+      "brandPrimary": {"hex": "#2498e3", "name": "Бренд / первичный акцент", "description": "Основной цвет бренда округной администрации."},
+      "brandPrimaryHover": {"hex": "#188dd9", "name": "Бренд / наведение"},
+      "brandPrimaryActive": {"hex": "#0f7bbf", "name": "Бренд / нажатие"},
+      "brandSecondary": {"hex": "#222a32", "name": "Тёмная поверхность (шапка/подвал)"},
+      "brandSecondaryBorder": {"hex": "#1c2229", "name": "Граница тёмной поверхности"},
+      "surfaceLight": {"hex": "#f2f2f2", "name": "Светлая поверхность"},
+      "surfaceCard": {"hex": "#fafafa", "name": "Поверхность карточки"},
+      "surfaceCardBorder": {"hex": "#bebebe", "name": "Граница карточки"},
+      "textPrimary": {"hex": "#000000", "name": "Основной текст"},
+      "textSecondary": {"hex": "#444444", "name": "Вторичный текст / заголовки"},
+      "textOnDark": {"hex": "rgba(255,255,255,0.6)", "name": "Текст на тёмном фоне"},
+      "borderLight": {"hex": "#ccc", "name": "Разделительная линия светлая"},
+      "borderDivider": {"hex": "#ddd", "name": "Разделитель списка/табов"},
+      "statusVote": {"hex": "#2498e3", "name": "Статус: Голосование"},
+      "statusInProgress": {"hex": "#f5a623", "name": "Статус: В работе"},
+      "statusDone": {"hex": "#2ecc71", "name": "Статус: Реализовано"},
+      "statusModeration": {"hex": "#9b59b6", "name": "Статус: На проверке ИИ"},
+      "statusError": {"hex": "#e74c3c", "name": "Ошибка / критично"},
+      "statusWarning": {"hex": "#f1c40f", "name": "Предупреждение"},
+      "overlayModal": {"hex": "rgba(0,0,0,0.5)", "name": "Перекрытие модального окна"}
+    },
+    "typography": {
+      "fontFamily": "Open Sans",
+      "fontFallback": "Manrope, Inter, Helvetica Neue, Helvetica, sans-serif",
+      "googleFonts": ["Open Sans:300,400,600"],
+      "h1": {"size": 24, "lineHeight": 28, "weight": 400},
+      "h2": {"size": 18, "lineHeight": 20, "weight": 400},
+      "h3": {"size": 16, "lineHeight": 20, "weight": 600},
+      "body": {"size": 13, "lineHeight": 1.4, "weight": 400},
+      "bodyLarge": {"size": 16, "lineHeight": 1.5, "weight": 400},
+      "caption": {"size": 12, "lineHeight": 1.4, "weight": 400},
+      "button": {"size": 14, "lineHeight": 1.4, "weight": 600},
+      "tab": {"size": 14, "lineHeight": 1.4, "weight": 600}
+    },
+    "spacing": {"xs": 4, "s": 8, "m": 16, "l": 24, "xl": 32, "xxl": 48, "gridBase": 8},
+    "borderRadius": {"none": 0, "sm": 4, "md": 8, "lg": 12, "xl": 16, "full": 9999},
+    "borders": {
+      "thin": {"width": 1, "color": "#bebebe", "name": "Тонкая обводка 1px"},
+      "micro": {"width": 1, "color": "#1c2229", "name": "Микро-обводка тёмной поверхности 1px"}
+    }
+  },
+  "guidelines": {
+    "accessibility": {
+      "title": "Гайдлайн доступности 60+",
+      "description": "Все компоненты адаптированы для пользователей 60+: крупный базовый текст от 16px, высокая контрастность не ниже 4.5:1, увеличенные области нажатия, чёткая иерархия.",
+      "rules": [
+        "Минимальная область нажатия >= 48 × 48 px",
+        "Базовый размер текста от 16px",
+        "Контрастность текста не ниже 4.5:1 (WCAG 2.2 AA)",
+        "Режим «Для слабовидящих»: масштабирование без поломки сетки, увеличенные отступы, выделение фокуса",
+        "Поддержка двух языков: РУС и Саха тыла"
+      ]
+    },
+    "touchTarget": {
+      "title": "Минимальная область нажатия",
+      "description": "Все интерактивные элементы имеют минимальную высоту 48px.",
+      "value": "48px"
+    },
+    "contrast": {
+      "title": "Контрастность",
+      "description": "Минимальный коэффициент контрастности — 4.5:1 (WCAG 2.2 AA).",
+      "value": "4.5:1"
+    },
+    "visuallyImpaired": {
+      "title": "Режим «Для слабовидящих»",
+      "description": "Масштабирование без поломки сетки: отступы кратны 8px, чёткая фокус-рамка, увеличенный текст, высокая контрастность."
+    }
+  },
+  "descriptions": {
+    "colorStyles": {
+      "brandPrimary": "Основной брендовый цвет. Источник: yakutskcity.ru.",
+      "brandPrimaryHover": "Состояние наведения на брендовый акцент.",
+      "brandSecondary": "Тёмная поверхность шапки и подвала.",
+      "surfaceCard": "Фон карточек инициатив и голосований.",
+      "textPrimary": "Основной цвет текста.",
+      "textSecondary": "Вторичный текст и заголовки.",
+      "statusVote": "Статус опроса: голосование открыто.",
+      "statusInProgress": "Статус дела: в работе.",
+      "statusDone": "Статус дела: реализовано.",
+      "statusModeration": "Статус дела: на проверке ИИ."
+    },
+    "textStyles": {
+      "h1": "Заголовок страницы экрана.",
+      "h2": "Заголовок секции.",
+      "body": "Основной текст интерфейса (минимум 16px в режиме доступности).",
+      "button": "Текст внутри кнопки.",
+      "tab": "Текст вкладки навигации."
+    },
+    "components": {
+      "Button": "Атомная кнопка с вариантами Type (Primary|Secondary|VoteFor|VoteAgainst) и State (Default|Hover|Disabled). Минимальная высота 48px.",
+      "StatusBadge": "Бейдж статуса дела с вариантами Status (Moderation|Voting|InProgress|Done).",
+      "AICheckBadge": "Бейдж этапа ИИ-модерации с вариантами Step (Duplicates|Toxicity20ms|DeepSeekDraft).",
+      "NavTab": "Вкладка навигации с вариантами State (Default|Active). Высота >= 48px.",
+      "IconPlaceholder": "Заглушка иконки 24 × 24 px.",
+      "InputField": "Поле ввода с вариантами Type (Text|DistrictSelect|PhotoUpload) и State (Default|Focus|Error). Высота >= 48px.",
+      "VoteActionGroup": "Группа действий голосования (За / Против / Воздержался).",
+      "ModeratorTabBar": "Панель вкладок модератора с вариантами ActiveTab (1|2|3|4|AuditDB).",
+      "AppHeader": "Шапка приложения с вариантами Mode (Standard|VisuallyImpaired) и Lang (RU|SAH). Высота >= 48px.",
+      "InitiativeCard": "Карточка инициативы с вариантами View (Compact|Detailed).",
+      "ModeratorAuditPanel": "Панель аудита модератора: опрос id=1 и лог «Аудит БД»."
+    },
+    "screens": {
+      "screen1": "Лента инициатив с фильтром 15 округов г. Якутска.",
+      "screen2": "Подача идеи за 30 секунд с картой Yandex Maps.",
+      "screen3": "Карточка голосования (опрос id=1, принцип «1 житель — 1 голос»).",
+      "screen4": "Итоги и решения администрации.",
+      "screen5": "Личный кабинет и рейтинг активных горожан.",
+      "screen6": "Единая панель модератора (4 вкладки + «Аудит БД»)."
+    }
+  },
+  "districts": [
+    {"ru": "Автодорожный", "sah": "Автодорожнай уокурук", "type": "округ"},
+    {"ru": "Гагаринский", "sah": "Гагаринскай уокурук", "type": "округ"},
+    {"ru": "Губинский", "sah": "Губинскай уокурук", "type": "округ"},
+    {"ru": "Октябрьский", "sah": "Октябрьскай уокурук", "type": "округ"},
+    {"ru": "Промышленный", "sah": "Промышленнай уокурук", "type": "округ"},
+    {"ru": "Сайсарский", "sah": "Сайсары уокуруга", "type": "округ"},
+    {"ru": "Строительный", "sah": "Строительнай уокурук", "type": "округ"},
+    {"ru": "Центральный", "sah": "Киин уокурук", "type": "округ"},
+    {"ru": "с. Маган", "sah": "Маҕан", "type": "пригородный наслег"},
+    {"ru": "с. Пригородный", "sah": "Пригороднай", "type": "пригородный наслег"},
+    {"ru": "с. Табага / Старая Табага", "sah": "Табаҕа", "type": "пригородный наслег"},
+    {"ru": "с. Хатассы", "sah": "Хатас", "type": "пригородный наслег"},
+    {"ru": "Тулагино-Кильдямский наслег", "sah": "Тулагы-Киллэм", "type": "наслег"},
+    {"ru": "мкр. Кангалассы", "sah": "Хаҥалас", "type": "микрорайон"},
+    {"ru": "мкр. Марха", "sah": "Марха", "type": "микрорайон"}
+  ],
+  "moderatorPanel": {
+    "tabs": [
+      {"id": 1, "ru": "На проверке ИИ", "description": "pg_trgm дубли + 20-мс ruBERT", "status": "На проверке ИИ"},
+      {"id": 2, "ru": "Готово к опросу (DeepSeek)", "description": "Черновик опроса от DeepSeek", "status": "Готово к опросу"},
+      {"id": 3, "ru": "Активные голосования", "description": "Защищенный опрос id=1", "status": "Активные голосования"},
+      {"id": 4, "ru": "Решения и исполнение", "description": "Итоги голосований и контроль исполнения", "status": "Решения и исполнение"},
+      {"id": 5, "ru": "Аудит БД и Антифрод", "description": "«1 житель — один голос»", "status": "Аудит БД"}
+    ],
+    "antiFraudRule": "«1 житель — один голос»",
+    "protectedPollId": 1,
+    "mlPipeline": ["pg_trgm дубли", "ruBERT токсичность 20 мс", "DeepSeek черновик", "Человек (модератор)"]
+  },
+  "mockCases": [
+    {
+      "id": 1,
+      "title": "Установка новой теплой остановки",
+      "status": "Идет голосование",
+      "pollId": 1,
+      "district": "Центральный",
+      "description": "Поставить теплую остановку общественного транспорта в центре города."
+    },
+    {
+      "id": 2,
+      "title": "Увеличение количества автобусов на маршруте №2 в часы пик",
+      "status": "В плане работ",
+      "pollId": null,
+      "district": "Автодорожный",
+      "description": "Добавить автобусы на маршруте №2 в утренние и вечерние часы пик."
+    },
+    {
+      "id": 3,
+      "title": "Озеленение сквера и высадка деревьев",
+      "status": "Реализовано",
+      "pollId": null,
+      "district": "Сайсарский",
+      "description": "Высадить деревья и кустарники в городском сквере."
+    },
+    {
+      "id": 4,
+      "title": "Освещение улиц в с. Хатассы",
+      "status": "На проверке ИИ",
+      "pollId": null,
+      "district": "с. Хатассы",
+      "description": "Установить дополнительное уличное освещение в селе Хатассы."
+    }
+  ],
+  "languages": {
+    "RU": "Русский",
+    "SAH": "Саха тыла"
+  },
+  "uiText": {
+    "RU": {
+      "appTitle": "Якутск решает",
+      "subtitle": "Городские инициативы и голосования",
+      "buttonPrimary": "Голосовать за",
+      "buttonSecondary": "Подробнее",
+      "buttonVoteFor": "За",
+      "buttonVoteAgainst": "Против",
+      "tabFeed": "Лента",
+      "tabIdeas": "Идеи",
+      "tabMap": "Карта",
+      "tabProfile": "Профиль",
+      "tabModerator": "Модерация",
+      "statusModeration": "На проверке ИИ",
+      "statusVoting": "Голосование",
+      "statusInProgress": "В работе",
+      "statusDone": "Реализовано",
+      "stepDuplicates": "Проверка дублей (pg_trgm)",
+      "stepToxicity": "Токсичность ruBERT 20 мс",
+      "stepDeepSeek": "Черновик DeepSeek",
+      "headerHome": "Главная",
+      "headerSubmit": "Подать идею",
+      "headerModerator": "Модератор",
+      "filterAllDistricts": "Все округа",
+      "filterDistrict": "Округ",
+      "placeholderSearch": "Поиск инициатив...",
+      "voteOnePersonOneVote": "1 житель — 1 голос",
+      "accessibilityMode": "Для слабовидящих",
+      "langSakha": "Саха тыла",
+      "auditDB": "Аудит БД",
+      "antiFraud": "Антифрод"
+    },
+    "SAH": {
+      "appTitle": "Якускай барыыта",
+      "subtitle": "Городские инициативы и голосования (саха)",
+      "buttonPrimary": "Үө сэрэх",
+      "buttonSecondary": "А battu",
+      "buttonVoteFor": "Өс",
+      "buttonVoteAgainst": "Өс буола",
+      "tabFeed": "Кэлэһин",
+      "tabIdeas": "Өртөһө",
+      "tabMap": "Карта",
+      "tabProfile": "Профил",
+      "tabModerator": "Модерация",
+      "statusModeration": "ИИ сэрэхтээ",
+      "statusVoting": "Уоҕолуohbu",
+      "statusInProgress": "Барыта",
+      "statusDone": "Сохотурулду",
+      "stepDuplicates": "Дубллар сэрэк (pg_trgm)",
+      "stepToxicity": "ruBERT toxicity 20 мс",
+      "stepDeepSeek": "DeepSeek blackyn",
+      "headerHome": "Ҡэп",
+      "headerSubmit": "Өртөө khan",
+      "headerModerator": "Модератор",
+      "filterAllDistricts": "Барынна уокурук",
+      "filterDistrict": "Уокурук",
+      "placeholderSearch": "Search initiated...",
+      "voteOnePersonOneVote": "1 өнүттэн — 1 өс",
+      "accessibilityMode": "Көрүөҥчү For",
+      "langSakha": "Саха тыла",
+      "auditDB": "БД audit",
+      "antiFraud": "Антифрод"
+    }
+  }
+}

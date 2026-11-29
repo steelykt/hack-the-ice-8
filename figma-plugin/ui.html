@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Якутск решает — Atomic DS Plugin</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Manrope', 'Inter', 'Open Sans', sans-serif;
+      background: #f2f2f2;
+      color: #000;
+      width: 420px;
+      padding: 24px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    h1 { font-size: 20px; font-weight: 600; margin-bottom: 8px; color: #222a32; }
+    h2 { font-size: 16px; font-weight: 600; margin: 20px 0 12px; color: #2498e3; }
+    p { margin-bottom: 12px; color: #444; font-size: 13px; }
+    .card {
+      background: #fff;
+      border: 1px solid #bebebe;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: #2498e3; color: #fff; box-shadow: 0 2px 4px rgba(36,152,227,0.3); }
+    .btn-primary:hover { background: #188dd9; }
+    .btn-secondary { background: #fafafa; color: #000; border: 1px solid #bebebe; }
+    .btn-secondary:hover { background: #ebebeb; }
+    .btn-outline { background: transparent; color: #2498e3; border: 1px solid #2498e3; }
+    .btn-outline:hover { background: #e6f4fd; }
+    .step-badge {
+      display: inline-block;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: #222a32; color: #fff; font-size: 12px; font-weight: 600;
+      text-align: center; line-height: 24px; margin-right: 8px; flex-shrink: 0;
+    }
+    .step-row { display: flex; align-items: center; }
+    .divider { height: 1px; background: #ddd; margin: 16px 0; }
+    .hint { font-size: 12px; color: #666; font-style: italic; margin-top: 6px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .small { font-size: 12px; color: #666; }
+    .success { color: #2ecc71; font-weight: 600; font-size: 13px; margin-top: 8px; }
+    .error { color: #e74c3c; font-weight: 600; font-size: 13px; margin-top: 8px; }
+    .status-indicator { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-bottom: 8px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #bebebe; }
+    .status-dot.ok { background: #2ecc71; }
+    .status-dot.pending { background: #f1c40f; }
+    footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid #ddd; font-size: 11px; color: #888; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <h1>Якутск решает · Atomic DS</h1>
+  <p>Генерация атомарной дизайн-системы по шагам. Источник стилей: <strong>yakutskcity.ru</strong></p>
+
+  <div class="card">
+    <h2>Этапы создания</h2>
+    <div class="step-row" style="margin-bottom:10px">
+      <span class="step-badge">1</span>
+      <button class="btn btn-primary" onclick="runStep('tokens')">
+        Шаг 1: Обложка, стили, токены и гайдлайны
+      </button>
+      <div class="hint">Tokens &amp; Guidelines — цвет, типографика, секции</div>
+    </div>
+    <div class="step-row" style="margin-bottom:10px">
+      <span class="step-badge">2</span>
+      <button class="btn btn-primary" onclick="runStep('atoms')">
+        Шаг 2: Атомы (кнопки, бейджи, табы)
+      </button>
+      <div class="hint">Atoms — ComponentSet / Variants, высота &ge; 48px</div>
+    </div>
+    <div class="step-row" style="margin-bottom:10px">
+      <span class="step-badge">3</span>
+      <button class="btn btn-primary" onclick="runStep('molecules')">
+        Шаг 3: Молекулы и Организмы
+      </button>
+      <div class="hint">Собирается из инстансов атомов на первой странице</div>
+    </div>
+    <div class="step-row" style="margin-bottom:10px">
+      <span class="step-badge">4</span>
+      <button class="btn btn-primary" onclick="runStep('pages')">
+        Шаг 4: 6 начальных экранов
+      </button>
+      <div class="hint">Pages — инстансы с первой страницы</div>
+    </div>
+    <div class="step-row" style="margin-bottom:10px">
+      <span class="step-badge">5</span>
+      <button class="btn btn-primary" onclick="runStep('accessibility')">
+        Шаг 5: 60+/Саха тыла и Инфографика питча
+      </button>
+      <div class="hint">Доступность, дубликаты_lang, схемы питча</div>
+    </div>
+    <div class="step-row" style="margin-bottom:20px">
+      <span class="step-badge">🚀</span>
+      <button class="btn btn-primary" onclick="runStep('all')">
+        Запустить всё сразу (Шаги 1–5)
+      </button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <h2>Универсальный режим и Handoff</h2>
+    <div class="grid-2">
+      <button class="btn btn-outline" onclick="loadCustomJson()">Загрузить свой JSON-конфиг</button>
+      <button class="btn btn-outline" onclick="exportStylesJson()">Экспортировать стили в JSON</button>
+    </div>
+    <div class="hint">Экспорт обновлённых стилей для разработчика (Dev Mode).</div>
+  </div>
+
+  <div id="log"></div>
+
+  <footer>Команда TwentyOne · Трек 3: Окружная администрация г. Якутска · HACK-the-ICE 8.0</footer>
+
+  <script>
+    const DEFAULT_PRESET = {
+      "$schema": "./_preset.schema.json",
+      "meta": {
+        "project": "Якутск решает",
+        "team": "TwentyOne",
+        "track": "Трек 3: Окружная администрация г. Якутска",
+        "hackathon": "HACK-the-ICE 8.0",
+        "sourceSite": "yakutskcity.ru",
+        "sourceUrl": "https://yakutskcity.ru",
+        "version": "1.0.0",
+        "maxPages": 3,
+        "accessibilityLevel": "WCAG 2.2 AA"
+      },
+      "tokens": {
+        "colors": {
+          "brandPrimary": {"hex": "#2498e3", "name": "Бренд / первичный акцент", "description": "Основной цвет бренда округной администрации."},
+          "brandPrimaryHover": {"hex": "#188dd9", "name": "Бренд / наведение"},
+          "brandPrimaryActive": {"hex": "#0f7bbf", "name": "Бренд / нажатие"},
+          "brandSecondary": {"hex": "#222a32", "name": "Тёмная поверхность (шапка/подвал)"},
+          "brandSecondaryBorder": {"hex": "#1c2229", "name": "Граница тёмной поверхности"},
+          "surfaceLight": {"hex": "#f2f2f2", "name": "Светлая поверхность"},
+          "surfaceCard": {"hex": "#fafafa", "name": "Поверхность карточки"},
+          "surfaceCardBorder": {"hex": "#bebebe", "name": "Граница карточки"},
+          "textPrimary": {"hex": "#000000", "name": "Основной текст"},
+          "textSecondary": {"hex": "#444444", "name": "Вторичный текст / заголовки"},
+          "textOnDark": {"hex": "rgba(255,255,255,0.6)", "name": "Текст на тёмном фоне"},
+          "borderLight": {"hex": "#ccc", "name": "Разделительная линия светлая"},
+          "borderDivider": {"hex": "#ddd", "name": "Разделитель списка/табов"},
+          "statusVote": {"hex": "#2498e3", "name": "Статус: Голосование"},
+          "statusInProgress": {"hex": "#f5a623", "name": "Статус: В работе"},
+          "statusDone": {"hex": "#2ecc71", "name": "Статус: Реализовано"},
+          "statusModeration": {"hex": "#9b59b6", "name": "Статус: На проверке ИИ"},
+          "statusError": {"hex": "#e74c3c", "name": "Ошибка / критично"},
+          "statusWarning": {"hex": "#f1c40f", "name": "Предупреждение"},
+          "overlayModal": {"hex": "rgba(0,0,0,0.5)", "name": "Перекрытие модального окна"}
+        },
+        "typography": {
+          "fontFamily": "Open Sans",
+          "fontFallback": "Manrope, Inter, Helvetica Neue, Helvetica, sans-serif",
+          "googleFonts": ["Open Sans:300,400,600"],
+          "h1": {"size": 24, "lineHeight": 28, "weight": 400},
+          "h2": {"size": 18, "lineHeight": 20, "weight": 400},
+          "h3": {"size": 16, "lineHeight": 20, "weight": 600},
+          "body": {"size": 13, "lineHeight": 1.4, "weight": 400},
+          "bodyLarge": {"size": 16, "lineHeight": 1.5, "weight": 400},
+          "caption": {"size": 12, "lineHeight": 1.4, "weight": 400},
+          "button": {"size": 14, "lineHeight": 1.4, "weight": 600},
+          "tab": {"size": 14, "lineHeight": 1.4, "weight": 600}
+        },
+        "spacing": {"xs": 4, "s": 8, "m": 16, "l": 24, "xl": 32, "xxl": 48, "gridBase": 8},
+        "borderRadius": {"none": 0, "sm": 4, "md": 8, "lg": 12, "xl": 16, "full": 9999},
+        "borders": {
+          "thin": {"width": 1, "color": "#bebebe", "name": "Тонкая обводка 1px"},
+          "micro": {"width": 1, "color": "#1c2229", "name": "Микро-обводка тёмной поверхности 1px"}
+        }
+      },
+      "guidelines": {
+        "accessibility": {
+          "title": "Гайдлайн доступности 60+",
+          "description": "Все компоненты адаптированы для пользователей 60+: крупный базовый текст от 16px, высокая контрастность не ниже 4.5:1, увеличенные области нажатия, чёткая иерархия.",
+          "rules": [
+            "Минимальная область нажатия >= 48 × 48 px",
+            "Базовый размер текста от 16px",
+            "Контрастность текста не ниже 4.5:1 (WCAG 2.2 AA)",
+            "Режим «Для слабовидящих»: масштабирование без поломки сетки, увеличенные отступы, выделение фокуса",
+            "Поддержка двух языков: РУС и Саха тыла"
+          ]
+        },
+        "touchTarget": {
+          "title": "Минимальная область нажатия",
+          "description": "Все интерактивные элементы имеют минимальную высоту 48px.",
+          "value": "48px"
+        },
+        "contrast": {
+          "title": "Контрастность",
+          "description": "Минимальный коэффициент контрастности — 4.5:1 (WCAG 2.2 AA).",
+          "value": "4.5:1"
+        },
+        "visuallyImpaired": {
+          "title": "Режим «Для слабовидящих»",
+          "description": "Масштабирование без поломки сетки: отступы кратны 8px, чёткая фокус-рамка, увеличенный текст, высокая контрастность."
+        }
+      },
+      "descriptions": {
+        "colorStyles": {
+          "brandPrimary": "Основной брендовый цвет. Источник: yakutskcity.ru.",
+          "brandPrimaryHover": "Состояние наведения на брендовый акцент.",
+          "brandSecondary": "Тёмная поверхность шапки и подвала.",
+          "surfaceCard": "Фон карточек инициатив и голосований.",
+          "textPrimary": "Основной цвет текста.",
+          "textSecondary": "Вторичный текст и заголовки.",
+          "statusVote": "Статус опроса: голосование открыто.",
+          "statusInProgress": "Статус дела: в работе.",
+          "statusDone": "Статус дела: реализовано.",
+          "statusModeration": "Статус дела: на проверке ИИ."
+        },
+        "textStyles": {
+          "h1": "Заголовок страницы экрана.",
+          "h2": "Заголовок секции.",
+          "body": "Основной текст интерфейса (минимум 16px в режиме доступности).",
+          "button": "Текст внутри кнопки.",
+          "tab": "Текст вкладки навигации."
+        },
+        "components": {
+          "Button": "Атомная кнопка с вариантами Type (Primary|Secondary|VoteFor|VoteAgainst) и State (Default|Hover|Disabled). Минимальная высота 48px.",
+          "StatusBadge": "Бейдж статуса дела с вариантами Status (Moderation|Voting|InProgress|Done).",
+          "AICheckBadge": "Бейдж этапа ИИ-модерации с вариантами Step (Duplicates|Toxicity20ms|DeepSeekDraft).",
+          "NavTab": "Вкладка навигации с вариантами State (Default|Active). Высота >= 48px.",
+          "IconPlaceholder": "Заглушка иконки 24 × 24 px.",
+          "InputField": "Поле ввода с вариантами Type (Text|DistrictSelect|PhotoUpload) и State (Default|Focus|Error). Высота >= 48px.",
+          "VoteActionGroup": "Группа действий голосования (За / Против / Воздержался).",
+          "ModeratorTabBar": "Панель вкладок модератора с вариантами ActiveTab (1|2|3|4|AuditDB).",
+          "AppHeader": "Шапка приложения с вариантами Mode (Standard|VisuallyImpaired) и Lang (RU|SAH). Высота >= 48px.",
+          "InitiativeCard": "Карточка инициативы с вариантами View (Compact|Detailed).",
+          "ModeratorAuditPanel": "Панель аудита модератора: опрос id=1 и лог «Аудит БД»."
+        },
+        "screens": {
+          "screen1": "Лента инициатив с фильтром 15 округов г. Якутска.",
+          "screen2": "Подача идеи за 30 секунд с картой Yandex Maps.",
+          "screen3": "Карточка голосования (опрос id=1, принцип «1 житель — 1 голос»).",
+          "screen4": "Итоги и решения администрации.",
+          "screen5": "Личный кабинет и рейтинг активных горожан.",
+          "screen6": "Единая панель модератора (4 вкладки + «Аудит БД»)."
+        }
+      },
+      "districts": [
+        {"ru": "Автодорожный", "sah": "Автодорожнай уокурук", "type": "округ"},
+        {"ru": "Гагаринский", "sah": "Гагаринскай уокурук", "type": "округ"},
+        {"ru": "Губинский", "sah": "Губинскай уокурук", "type": "округ"},
+        {"ru": "Октябрьский", "sah": "Октябрьскай уокурук", "type": "округ"},
+        {"ru": "Промышленный", "sah": "Промышленнай уокурук", "type": "округ"},
+        {"ru": "Сайсарский", "sah": "Сайсары уокуруга", "type": "округ"},
+        {"ru": "Строительный", "sah": "Строительнай уокурук", "type": "округ"},
+        {"ru": "Центральный", "sah": "Киин уокурук", "type": "округ"},
+        {"ru": "с. Маган", "sah": "Маҕан", "type": "пригородный наслег"},
+        {"ru": "с. Пригородный", "sah": "Пригороднай", "type": "пригородный наслег"},
+        {"ru": "с. Табага / Старая Табага", "sah": "Табаҕа", "type": "пригородный наслег"},
+        {"ru": "с. Хатассы", "sah": "Хатас", "type": "пригородный наслег"},
+        {"ru": "Тулагино-Кильдямский наслег", "sah": "Тулагы-Киллэм", "type": "наслег"},
+        {"ru": "мкр. Кангалассы", "sah": "Хаҥалас", "type": "микрорайон"},
+        {"ru": "мкр. Марха", "sah": "Марха", "type": "микрорайон"}
+      ],
+      "moderatorPanel": {
+        "tabs": [
+          {"id": 1, "ru": "На проверке ИИ", "description": "pg_trgm дубли + 20-мс ruBERT", "status": "На проверке ИИ"},
+          {"id": 2, "ru": "Готово к опросу (DeepSeek)", "description": "Черновик опроса от DeepSeek", "status": "Готово к опросу"},
+          {"id": 3, "ru": "Активные голосования", "description": "Защищенный опрос id=1", "status": "Активные голосования"},
+          {"id": 4, "ru": "Решения и исполнение", "description": "Итоги голосований и контроль исполнения", "status": "Решения и исполнение"},
+          {"id": 5, "ru": "Аудит БД и Антифрод", "description": "«1 житель — один голос»", "status": "Аудит БД"}
+        ],
+        "antiFraudRule": "«1 житель — один голос»",
+        "protectedPollId": 1,
+        "mlPipeline": ["pg_trgm дубли", "ruBERT токсичность 20 мс", "DeepSeek черновик", "Человек (модератор)"]
+      },
+      "mockCases": [
+        {
+          "id": 1,
+          "title": "Установка новой теплой остановки",
+          "status": "Идет голосование",
+          "pollId": 1,
+          "district": "Центральный",
+          "description": "Поставить теплую остановку общественного транспорта в центре города."
+        },
+        {
+          "id": 2,
+          "title": "Увеличение количества автобусов на маршруте №2 в часы пик",
+          "status": "В плане работ",
+          "pollId": null,
+          "district": "Автодорожный",
+          "description": "Добавить автобусы на маршруте №2 в утренние и вечерние часы пик."
+        },
+        {
+          "id": 3,
+          "title": "Озеленение сквера и высадка деревьев",
+          "status": "Реализовано",
+          "pollId": null,
+          "district": "Сайсарский",
+          "description": "Высадить деревья и кустарники в городском сквере."
+        },
+        {
+          "id": 4,
+          "title": "Освещение улиц в с. Хатассы",
+          "status": "На проверке ИИ",
+          "pollId": null,
+          "district": "с. Хатассы",
+          "description": "Установить дополнительное уличное освещение в селе Хатассы."
+        }
+      ],
+      "languages": {
+        "RU": "Русский",
+        "SAH": "Саха тыла"
+      },
+      "uiText": {
+        "RU": {
+          "appTitle": "Якутск решает",
+          "subtitle": "Городские инициативы и голосования",
+          "buttonPrimary": "Голосовать за",
+          "buttonSecondary": "Подробнее",
+          "buttonVoteFor": "За",
+          "buttonVoteAgainst": "Против",
+          "tabFeed": "Лента",
+          "tabIdeas": "Идеи",
+          "tabMap": "Карта",
+          "tabProfile": "Профиль",
+          "tabModerator": "Модерация",
+          "statusModeration": "На проверке ИИ",
+          "statusVoting": "Голосование",
+          "statusInProgress": "В работе",
+          "statusDone": "Реализовано",
+          "stepDuplicates": "Проверка дублей (pg_trgm)",
+          "stepToxicity": "Токсичность ruBERT 20 мс",
+          "stepDeepSeek": "Черновик DeepSeek",
+          "headerHome": "Главная",
+          "headerSubmit": "Подать идею",
+          "headerModerator": "Модератор",
+          "filterAllDistricts": "Все округа",
+          "filterDistrict": "Округ",
+          "placeholderSearch": "Поиск инициатив...",
+          "voteOnePersonOneVote": "1 житель — 1 голос",
+          "accessibilityMode": "Для слабовидящих",
+          "langSakha": "Саха тыла",
+          "auditDB": "Аудит БД",
+          "antiFraud": "Антифрод"
+        },
+        "SAH": {
+          "appTitle": "Якускай барыыта",
+          "subtitle": "Городские инициативы и голосования (саха)",
+          "buttonPrimary": "Үө сэрэх",
+          "buttonSecondary": "А battu",
+          "buttonVoteFor": "Өс",
+          "buttonVoteAgainst": "Өс буола",
+          "tabFeed": "Кэлэһин",
+          "tabIdeas": "Өртөһө",
+          "tabMap": "Карта",
+          "tabProfile": "Профил",
+          "tabModerator": "Модерация",
+          "statusModeration": "ИИ сэрэхтээ",
+          "statusVoting": "Уоҕолуohbu",
+          "statusInProgress": "Барыта",
+          "statusDone": "Сохотурулду",
+          "stepDuplicates": "Дубллар сэрэк (pg_trgm)",
+          "stepToxicity": "ruBERT toxicity 20 мс",
+          "stepDeepSeek": "DeepSeek blackyn",
+          "headerHome": "Ҡэп",
+          "headerSubmit": "Өртөө khan",
+          "headerModerator": "Модератор",
+          "filterAllDistricts": "Барынна уокурук",
+          "filterDistrict": "Уокурук",
+          "placeholderSearch": "Search initiated...",
+          "voteOnePersonOneVote": "1 өнүттэн — 1 өс",
+          "accessibilityMode": "Көрүөҥчү For",
+          "langSakha": "Саха тыла",
+          "auditDB": "БД audit",
+          "antiFraud": "Антифрод"
+        }
+      }
+    };
+    let currentConfig = JSON.parse(JSON.stringify(DEFAULT_PRESET));
+
+    function log(msg, type) {
+      const el = document.getElementById('log');
+      const div = document.createElement('div');
+      div.className = type === 'error' ? 'error' : (type === 'success' ? 'success' : '');
+      div.textContent = msg;
+      el.appendChild(div);
+      el.scrollTop = el.scrollHeight;
+      console.log('[Plugin UI]', msg);
+    }
+    function runStep(step) {
+      log('Выполняется: ' + step);
+      parent.postMessage({ pluginMessage: { type: 'run-step', step: step, config: currentConfig } }, '*');
+    }
+    function loadCustomJson() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json';
+      input.onchange = function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          try {
+            const data = JSON.parse(ev.target.result);
+            log('JSON загружен: ' + (data.meta ? data.meta.project : 'без имени'));
+            currentConfig = data;
+            parent.postMessage({ pluginMessage: { type: 'set-preset', data: currentConfig } }, '*');
+            parent.postMessage({ pluginMessage: { type: 'load-custom-json', data: data } }, '*');
+          } catch (err) {
+            log('Ошибка парсинга JSON: ' + err.message, 'error');
+          }
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    }
+    function exportStylesJson() {
+      log('Экспорт текущих стилей в JSON...');
+      parent.postMessage({ pluginMessage: { type: 'export-styles-json' } }, '*');
+    }
+    window.onmessage = function(event) {
+      const msg = event.data.pluginMessage || event.data;
+      if (!msg) return;
+      if (msg.type === 'log') {
+        log(msg.text, msg.level);
+      } else if (msg.type === 'step-complete') {
+        log('Завершено: ' + msg.step, 'success');
+      } else if (msg.type === 'error') {
+        log(msg.text, 'error');
+      } else if (msg.type === 'export-ready') {
+        log('Стили экспортированы:', 'success');
+        showExportBox(msg.data);
+      }
+    };
+    function showExportBox(data) {
+      const existing = document.getElementById('export-box');
+      if (existing) existing.remove();
+      const box = document.createElement('div');
+      box.id = 'export-box'; box.className = 'card'; box.style.marginTop = '16px';
+      box.innerHTML = '<h2>Экспорт стилей (JSON)</h2><textarea id="export-textarea" style="width:100%;height:140px;font-family:monospace;font-size:11px;padding:8px;border:1px solid #bebebe;border-radius:4px;margin-bottom:8px;"></textarea><div class="grid-2"><button class="btn btn-secondary" onclick="copyExport()">Копировать</button><button class="btn btn-secondary" onclick="document.getElementById(\'export-box\').remove()">Закрыть</button></div>';
+      document.body.appendChild(box);
+      document.getElementById('export-textarea').value = JSON.stringify(data, null, 2);
+    }
+    function copyExport() {
+      const ta = document.getElementById('export-textarea');
+      ta.select(); document.execCommand('copy');
+      log('Скопировано в буфер обмена', 'success');
+    }
+
+    // Инициализация при открытии плагина
+    log('Пресет загружен: Хакатон "Якутск решает"');
+    parent.postMessage({ pluginMessage: { type: 'set-preset', data: currentConfig } }, '*');
+  </script>
+</body>
+</html>
